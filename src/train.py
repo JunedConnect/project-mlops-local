@@ -8,14 +8,14 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 from dotenv import load_dotenv
 
-load_dotenv()
-
-# Autolog records the model's settings, its training scores and the model itself (including model registering).
-mlflow.sklearn.autolog(registered_model_name="RandomForestRegressor")
-mlflow.set_tracking_uri(f"http://localhost:{os.getenv('MLFLOW_PORT')}")
-mlflow.set_experiment("housing")
-
 def main():
+    load_dotenv()
+
+    # Autolog records the model's settings, its training scores and the model itself (including model registering).
+    mlflow.sklearn.autolog(registered_model_name="RandomForestRegressor")
+    mlflow.set_tracking_uri(f"http://localhost:{os.getenv('MLFLOW_PORT')}")
+    mlflow.set_experiment("housing")
+
     # Settings you can choose when you run the script.
     parser = argparse.ArgumentParser()
     parser.add_argument("--n-estimators", type=int, default=100)
