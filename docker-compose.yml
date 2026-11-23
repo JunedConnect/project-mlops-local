@@ -19,6 +19,7 @@ services:
 
   mlflow:
     image: ghcr.io/mlflow/mlflow:v3.18.0-full
+    container_name: mlflow
     depends_on:
       postgres:
         condition: service_healthy
@@ -29,7 +30,7 @@ services:
       MLFLOW_ARTIFACTS_DESTINATION: /mlflow-artifacts
     volumes:
       - mlflow-artifacts:/mlflow-artifacts
-    command: mlflow server --host 0.0.0.0 --serve-artifacts
+    command: mlflow server --host 0.0.0.0 --serve-artifacts --allowed-hosts "localhost:*,127.0.0.1:*,mlflow:*"
     healthcheck:
       test:
         [
@@ -41,6 +42,17 @@ services:
       interval: 10s
       timeout: 5s
       retries: 30
+
+  fast-api:
+    build: ./fast-api
+    container_name: mlflow-fastapi
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
 
 volumes:
   pgdata:

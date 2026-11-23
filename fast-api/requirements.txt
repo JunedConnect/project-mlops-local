@@ -1,0 +1,5 @@
+fastapi==0.163.1
+mlflow-skinny==3.18.0
+pandas==3.1.1
+scikit-learn==1.9.1
+pydantic==2.14.3
