@@ -13,6 +13,7 @@ def main():
 
     # Autolog records the model's settings, its training scores and the model itself (including model registering).
     mlflow.sklearn.autolog(registered_model_name="RandomForestRegressor")
+    
     mlflow.set_tracking_uri(f"http://localhost:{os.getenv('MLFLOW_PORT')}")
     mlflow.set_experiment("housing")
 
