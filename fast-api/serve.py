@@ -10,7 +10,7 @@ app = FastAPI()
 
 # Runs once, when uvicorn imports this file, so the model is ready before any request.
 mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI"))
-model = mlflow.pyfunc.load_model("models:/housing-price-model@staging")
+model = mlflow.pyfunc.load_model("models:/housing-price-model@production")
 
 
 # The 8 input columns the model was trained on (same names as the housing data).
