@@ -11,7 +11,7 @@ def main():
     mlflow.set_tracking_uri(f"http://localhost:{os.getenv('MLFLOW_PORT')}")
     client = MlflowClient()
 
-    model_name = "RandomForestRegressor"
+    model_name = "housing-price-model"
     alias = "staging"
 
     # 1. Get every registered version of the model.

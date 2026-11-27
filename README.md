@@ -26,7 +26,7 @@ a typical error of about $50,000.
 ## Model registry and promotion decisions
 
 **Every run is registered.** `train.py` passes `registered_model_name` to autolog,
-so each run adds a new version of `RandomForestRegressor` to the MLflow registry.
+so each run adds a new version of `housing-price-model` to the MLflow registry.
 The registry is therefore a full history of candidate models.
 
 **Staging is set by a script.** `src/register_alias.py` reads the `test_rmse` of
@@ -42,7 +42,7 @@ only ever set by a person, in the MLflow UI. This was a conscious choice:
   practice, so a human should look at the runs before anything goes live.
 - If promotion were automatic, a bad run could replace a good model with no one
   noticing.
-- Serving loads `models:/RandomForestRegressor@production`, so the alias is the
+- Serving loads `models:/housing-price-model@production`, so the alias is the
   switch that decides what is live. Keeping that switch manual keeps the decision
   with a person.
 
