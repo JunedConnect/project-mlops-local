@@ -42,7 +42,7 @@ def main():
     client.set_registered_model_alias(model_name, alias, best_version)
     print(f"\nAlias '{alias}' now points to version {best_version} "
           f"(test_rmse {scores[best_version]:.4f})")
-    print("The 'production' alias was not touched. Set it yourself in the MLflow UI.")
+    print("The 'production' alias was not touched. Promote with promote_production.py --version N")
 
 
 if __name__ == "__main__":
