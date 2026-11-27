@@ -1,6 +1,7 @@
 import os
 import mlflow
 import argparse
+
 import numpy as np
 from sklearn.datasets import fetch_california_housing # https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html
 from sklearn.ensemble import RandomForestRegressor
@@ -13,7 +14,7 @@ def main():
 
     # Autolog records the model's settings, its training scores and the model itself (including model registering).
     mlflow.sklearn.autolog(registered_model_name="housing-price-model")
-    
+
     mlflow.set_tracking_uri(f"http://localhost:{os.getenv('MLFLOW_PORT')}")
     mlflow.set_experiment("housing")
 
