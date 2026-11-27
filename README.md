@@ -23,20 +23,26 @@ ignore the `training_*` metrics.
 **Units.** The dataset's prices are in units of $100,000, so an RMSE of 0.5 means
 a typical error of about $50,000.
 
+**Checkpointing.** There is no checkpointing in `train.py`, on purpose. Training
+takes seconds, so a failed run is simply re-run. Every successful run's model is
+stored in the MLflow registry, which acts as the history of saved models. For
+long-running training, I would save a checkpoint every few epochs.
+
 ## Model registry and promotion decisions
 
 **Every run is registered.** `train.py` passes `registered_model_name` to autolog,
 so each run adds a new version of `housing-price-model` to the MLflow registry.
 The registry is therefore a full history of candidate models.
 
-**Staging is set by a script.** `src/register_alias.py` reads the `test_rmse` of
+**Staging is set by a script.** `src/promote_staging.py` reads the `test_rmse` of
 every registered version, finds the lowest, and points the `staging` alias at it.
 Run it after a batch of training runs:
 
-    uv run python src/register_alias.py
+    uv run python src/promote_staging.py
 
 **Production is deliberately not set automatically.** The `production` alias is
-only ever set by a person, in the MLflow UI. This was a conscious choice:
+only ever set by a person, who runs a command and chooses the version. This was a
+conscious choice:
 
 - A lower `test_rmse` on one test split does not guarantee a better model in
   practice, so a human should look at the runs before anything goes live.
@@ -48,3 +54,19 @@ only ever set by a person, in the MLflow UI. This was a conscious choice:
 
 In short, the script recommends a model (`staging`), and a person approves it
 (`production`).
+
+**Promoting and rolling back.** `src/promote_production.py` takes the version number to put
+into production:
+
+    uv run python src/promote_production.py --version 3
+
+Only a version that is in `staging`, or one tagged `archived` (a rollback), can be
+promoted. Any other version is refused, so nothing skips the staging step. The
+script then moves the `production` alias to that version (a version promoted from
+`staging` loses its `staging` alias, so it holds only one), and tags the version it replaced
+with `status=archived`. Tags stay on a version, so the registry keeps a record of every version that was ever archived. If an archived version is promoted again, its tag is cleared. There is deliberately no `archived` alias, because an alias can point at only one version and would only remember the latest.
+
+To roll back, run the script again with the number of an archived version. The API
+reads the alias once at startup, so restart it after a promotion:
+
+    docker compose restart fast-api
