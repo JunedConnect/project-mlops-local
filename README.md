@@ -70,3 +70,11 @@ To roll back, run the script again with the number of an archived version. The A
 reads the alias once at startup, so restart it after a promotion:
 
     docker compose restart fast-api
+
+## Other decisions
+
+**Feature store.** Not used. For training and testing, the 8 housing features are
+already calculated and stored as plain columns in a fixed table (for example,
+`AveRooms` is already total rooms divided by households), so there is nothing to
+compute or keep in sync. For inference, the caller sends all 8 values in each
+request, so the API has nothing to look up.
