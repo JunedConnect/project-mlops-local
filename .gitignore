@@ -1,5 +1,3 @@
-# Generated data: recreate with scripts/seed_data.py and scripts/make_drift.py
-data/*.csv
 feature_repo/data/*.parquet
 
 # Feast local stores (created when you run feast apply / materialize)
